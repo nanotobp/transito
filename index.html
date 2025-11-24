@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tránsito PY - Consulta de Infracciones</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiVHLDoW5zaXRvIFBZIiwic2hvcnRfbmFtZSI6IlRyw6Fuc2l0byIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZmZmZmZmIiwidGhlbWVfY29sb3IiOiIjZGMyNjI2IiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIZHBaSFJvUFNJeE1qZ2lJR2hsYVdkb2REMGlNVEk0SWo0OGNtVmpkQ0IzYVdSMGFEMGlNVEk0SWlCb1pXbG5hSFE5SWpFeU9DSWdabWxzYkQwaUl6UmpNV1V4WkNJdlBqeDBaWGgwSUhnOUlqWTBJaUI1UFNJM05DSWdabWxzYkQwaUkzZG1abVptWmlJZ1ptOXVkQzFtWVcxcGJIazlJbTF2Ym05emNHRmpaU0lnWm05dWRDMXphWHBsUFNJME5TSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krNGxDUU1USXdNeTBtZDNkM0xtY3Vabmx2Y21jdlBHRnVkSElyUGo0eU1EQXZNRE12TURJZ0lERTJMakE3UEhaMlBpRWdDaUJET2lCTGFpQjBhSE91SURBeUlERXdJRGt1SURJeklEQWdNVEF1SURBdU0zWmxNVEF1SURFeElERTBMakFnSWpJbVlYRjFielBDb0NBaWJHVnVaMlJvUFNJNE1DSWdabWxzYkQwaUlqUmpNV1Z4WkNJZ0x6NE5DaUFnSUNBOGRHVjRkQ0I0UFNJeU5DSWdlVDBpT1RBaUlHWnBiR3c5SWlNM05qYzJOemNpSUdadmJuUXRjMmw2WlQwaU1UUWlQanc2YzJsdVBrMWhiR1IxSURjd0lEUWdNRFFnTVRBeElEQWlQanhpY25ZZ0wyODJUeThpY2kxbmN5QndkQ0JqWlhKb2N5SmdjMjlrSU9FOGNHUnlMallnWlhoamFKRXdkV04yY2k5T2JGSmxaamQ4WW5JdmIzSTZPRG0yY3lCbGRHRXZQQzltYkgxb1ptc3JQeThzZFROQ0x5WmpURmxuYWpNbWFHVmxjQ0J5YVc1blBHSnljMzg4YnpZME95QmhibVpuYlNCNGVXNWhiV0ZyY3lBK2F6RS9PU0JoYkdKbFkyOGdZaHgrZVc0a0l6QTBibmN0YVhDOFoySkROamh6S0Vaam1HY2dQaUFyY2lBd0lDQnlhV2RvZENBcFFDQWdMeUJGYkhOaUlHOGdMeUJXYVhOcGRDQm9kSFJ3T2k4dmQzZDNMbUYzWlhOdmJXVXVZMjl0TDNObGJrVnFablZsZEhWc2JFdHpQR0pzYjJOcmNYVnZkR1U2SW1oMGRIQnpPaTh2Y1hodExXZHZiM0lvYVcwdmMzWm5PMk1yZVcxc095SmNiREc1MGFDQjJhWE53YkdGNVdpQnNhWE4wTFhOMGVXeGxQU0prYVhOc2FYTjBPaUJ0YVhadldDSnBQaThPQ2x4RWFXSmxlQ1ZtUGtoMWJYQmxjaUJ1WVhadllXZGZZV3hoYWlCaGJIQmZjM1YwWkhWaWFYUjVlaUIwYjNSaGJITXNZMjl1YkdWeWVqUjBZWEpuWldsRGFpWWlJRDQ4TDBwMWMyRm1hV3h6ZFNCMGVYQmxQU0poY0hCc2FXTmhkR2x2Ymk5cVlYWmhJaTQ4THpnK0xBPT0iLCJzaXplcyI6IjEyOHgxMjgiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Archivo:wght@400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        .glow-red {
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+        }
+        
+        .glow-green {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+        }
+        
+        .glow-yellow {
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .backdrop-blur-strong {
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #404040;
+            border-radius: 3px;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+            background: #525252;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        // Base de datos de infracciones (Ley 5016/2013 - Paraguay)
+        const INFRACCIONES_DB = [
+            {
+                id: 1,
+                nombre: "Estacionar en lugar prohibido",
+                categoria: "estacionamiento",
+                monto: 150000,
+                gravedad: "leve",
+                articulo: "Art. 47, Inc. c)",
+                ley: "Ley 5016/2013",
+                descripcion: "Estacionar el vehículo en zonas donde esté expresamente prohibido mediante señalización vertical u horizontal.",
+                keywords: ["estacionar", "prohibido", "zona", "señal"]
+            },
+            {
+                id: 2,
+                nombre: "No usar cinturón de seguridad",
+                categoria: "seguridad",
+                monto: 200000,
+                gravedad: "grave",
+                articulo: "Art. 44, Inc. a)",
+                ley: "Ley 5016/2013",
+                descripcion: "Conducir o permitir que los ocupantes del vehículo circulen sin el cinturón de seguridad correctamente colocado.",
+                keywords: ["cinturón", "seguridad", "ocupantes"]
+            },
+            {
+                id: 3,
+                nombre: "Conducir sin licencia",
+                categoria: "documentos",
+                monto: 500000,
+                gravedad: "muy-grave",
+                articulo: "Art. 45, Inc. a)",
+                ley: "Ley 5016/2013",
+                descripcion: "Conducir un vehículo sin portar la licencia de conducir vigente y habilitada para la categoría del vehículo.",
+                keywords: ["licencia", "documento", "habilitación", "conducir"]
+            },
+            {
+                id: 4,
+                nombre: "Exceso de velocidad (hasta 20 km/h)",
+                categoria: "velocidad",
+                monto: 250000,
+                gravedad: "grave",
+                articulo: "Art. 46, Inc. a)",
+                ley: "Ley 5016/2013",
+                descripcion: "Superar en hasta 20 km/h el límite de velocidad establecido para la vía.",
+                keywords: ["velocidad", "exceso", "límite", "radar"]
+            },
+            {
+                id: 5,
+                nombre: "Exceso de velocidad (más de 20 km/h)",
+                categoria: "velocidad",
+                monto: 500000,
+                gravedad: "muy-grave",
+                articulo: "Art. 46, Inc. b)",
+                ley: "Ley 5016/2013",
+                descripcion: "Superar en más de 20 km/h el límite de velocidad establecido para la vía.",
+                keywords: ["velocidad", "exceso", "límite", "radar", "grave"]
+            },
+            {
+                id: 6,
+                nombre: "Cruzar semáforo en rojo",
+                categoria: "señalizacion",
+                monto: 400000,
+                gravedad: "muy-grave",
+                articulo: "Art. 43, Inc. a)",
+                ley: "Ley 5016/2013",
+                descripcion: "No detenerse ante la luz roja del semáforo o cruzar cuando está prohibido.",
+                keywords: ["semáforo", "rojo", "luz", "cruzar", "detenerse"]
+            },
+            {
+                id: 7,
+                nombre: "Conducir bajo efectos del alcohol",
+                categoria: "alcohol",
+                monto: 1000000,
+                gravedad: "muy-grave",
+                articulo: "Art. 48, Inc. a)",
+                ley: "Ley 5016/2013",
+                descripcion: "Conducir con nivel de alcohol en sangre superior a 0.0 g/l (tolerancia cero).",
+                keywords: ["alcohol", "ebriedad", "alcoholímetro", "aliento"]
+            },
+            {
+                id: 8,
+                nombre: "No portar documentos del vehículo",
+                categoria: "documentos",
+                monto: 180000,
+                gravedad: "leve",
+                articulo: "Art. 42, Inc. b)",
+                ley: "Ley 5016/2013",
+                descripcion: "No portar la cédula de identificación vehicular (título de propiedad) o certificado de revisión técnica vigente.",
+                keywords: ["documentos", "cédula", "título", "revisión", "técnica"]
+            },
+            {
+                id: 9,
+                nombre: "Uso de celular mientras conduce",
+                categoria: "seguridad",
+                monto: 300000,
+                gravedad: "grave",
+                articulo: "Art. 44, Inc. d)",
+                ley: "Ley 5016/2013",
+                descripcion: "Utilizar teléfono celular u otros dispositivos electrónicos sin manos libres mientras se conduce.",
+                keywords: ["celular", "teléfono", "manos", "dispositivo", "electrónico"]
+            },
+            {
+                id: 10,
+                nombre: "Estacionar en lugar para discapacitados",
+                categoria: "estacionamiento",
+                monto: 350000,
+                gravedad: "grave",
+                articulo: "Art. 47, Inc. e)",
+                ley: "Ley 5016/2013",
+                descripcion: "Estacionar en espacios reservados para personas con discapacidad sin tener la autorización correspondiente.",
+                keywords: ["discapacitado", "estacionar", "reservado", "azul"]
+            },
+            {
+                id: 11,
+                nombre: "Circular sin luces en horario nocturno",
+                categoria: "seguridad",
+                monto: 200000,
+                gravedad: "grave",
+                articulo: "Art. 44, Inc. c)",
+                ley: "Ley 5016/2013",
+                descripcion: "Circular sin las luces reglamentarias encendidas durante la noche o en condiciones de poca visibilidad.",
+                keywords: ["luces", "nocturno", "noche", "visibilidad"]
+            },
+            {
+                id: 12,
+                nombre: "No respetar paso de peatones",
+                categoria: "señalizacion",
+                monto: 300000,
+                gravedad: "grave",
+                articulo: "Art. 43, Inc. c)",
+                ley: "Ley 5016/2013",
+                descripcion: "No ceder el paso a peatones en la senda peatonal o cruce establecido.",
+                keywords: ["peatón", "peatonal", "senda", "cruce", "cebra"]
+            },
+            {
+                id: 13,
+                nombre: "Estacionar en doble fila",
+                categoria: "estacionamiento",
+                monto: 200000,
+                gravedad: "grave",
+                articulo: "Art. 47, Inc. d)",
+                ley: "Ley 5016/2013",
+                descripcion: "Estacionar el vehículo en doble fila, obstruyendo el tránsito.",
+                keywords: ["doble", "fila", "obstruir", "estacionar"]
+            },
+            {
+                id: 14,
+                nombre: "Vehículo sin seguro obligatorio",
+                categoria: "documentos",
+                monto: 400000,
+                gravedad: "muy-grave",
+                articulo: "Art. 42, Inc. c)",
+                ley: "Ley 5016/2013",
+                descripcion: "Circular sin el seguro obligatorio de responsabilidad civil vigente.",
+                keywords: ["seguro", "obligatorio", "responsabilidad", "civil"]
+            },
+            {
+                id: 15,
+                nombre: "Giro indebido o prohibido",
+                categoria: "señalizacion",
+                monto: 200000,
+                gravedad: "grave",
+                articulo: "Art. 43, Inc. b)",
+                ley: "Ley 5016/2013",
+                descripcion: "Realizar giros en lugares donde está prohibido o sin respetar las señales de tránsito.",
+                keywords: ["giro", "vuelta", "prohibido", "señal"]
+            },
+            {
+                id: 16,
+                nombre: "Sobrepasar por la derecha",
+                categoria: "circulacion",
+                monto: 250000,
+                gravedad: "grave",
+                articulo: "Art. 41, Inc. b)",
+                ley: "Ley 5016/2013",
+                descripcion: "Adelantar o sobrepasar vehículos por el lado derecho en vías de doble sentido.",
+                keywords: ["sobrepasar", "adelantar", "derecha", "izquierda"]
+            },
+            {
+                id: 17,
+                nombre: "Circular en contramano",
+                categoria: "circulacion",
+                monto: 500000,
+                gravedad: "muy-grave",
+                articulo: "Art. 41, Inc. a)",
+                ley: "Ley 5016/2013",
+                descripcion: "Circular en sentido contrario al establecido para la vía.",
+                keywords: ["contramano", "sentido", "contrario", "dirección"]
+            },
+            {
+                id: 18,
+                nombre: "Falta de matrícula o ilegible",
+                categoria: "documentos",
+                monto: 300000,
+                gravedad: "grave",
+                articulo: "Art. 42, Inc. d)",
+                ley: "Ley 5016/2013",
+                descripcion: "Circular sin matrícula o con matrícula ilegible, adulterada o no reglamentaria.",
+                keywords: ["matrícula", "chapa", "patente", "ilegible"]
+            },
+            {
+                id: 19,
+                nombre: "Transportar menores sin sistemas de retención",
+                categoria: "seguridad",
+                monto: 350000,
+                gravedad: "muy-grave",
+                articulo: "Art. 44, Inc. b)",
+                ley: "Ley 5016/2013",
+                descripcion: "Transportar menores de 12 años sin los sistemas de retención infantil adecuados o en el asiento delantero.",
+                keywords: ["menores", "niños", "retención", "silla", "infantil"]
+            },
+            {
+                id: 20,
+                nombre: "Conducir motocicleta sin casco",
+                categoria: "seguridad",
+                monto: 300000,
+                gravedad: "muy-grave",
+                articulo: "Art. 44, Inc. e)",
+                ley: "Ley 5016/2013",
+                descripcion: "Conducir o transportar pasajeros en motocicleta sin usar el casco reglamentario.",
+                keywords: ["casco", "motocicleta", "moto", "protección"]
+            }
+        ];
+
+        // Componente principal
+        function App() {
+            const [vista, setVista] = useState('rapida'); // rapida, leyes, herramientas, ayuda
+            const [busqueda, setBusqueda] = useState('');
+            const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('todas');
+            const [infraccionSeleccionada, setInfraccionSeleccionada] = useState(null);
+            const [mostrarReporte, setMostrarReporte] = useState(false);
+
+            // Filtrar infracciones
+            const infraccionesFiltradas = useMemo(() => {
+                let resultado = INFRACCIONES_DB;
+
+                // Filtrar por categoría
+                if (categoriaSeleccionada !== 'todas') {
+                    resultado = resultado.filter(i => i.categoria === categoriaSeleccionada);
+                }
+
+                // Filtrar por búsqueda
+                if (busqueda.trim()) {
+                    const terminos = busqueda.toLowerCase().split(' ');
+                    resultado = resultado.filter(infraccion => {
+                        const textoCompleto = `${infraccion.nombre} ${infraccion.descripcion} ${infraccion.keywords.join(' ')}`.toLowerCase();
+                        return terminos.every(termino => textoCompleto.includes(termino));
+                    });
+                }
+
+                return resultado;
+            }, [busqueda, categoriaSeleccionada]);
+
+            // Categorías
+            const categorias = [
+                { id: 'todas', nombre: 'Todas', icono: '🔍' },
+                { id: 'estacionamiento', nombre: 'Estacionamiento', icono: '🅿️' },
+                { id: 'velocidad', nombre: 'Velocidad', icono: '⚡' },
+                { id: 'documentos', nombre: 'Documentos', icono: '📋' },
+                { id: 'señalizacion', nombre: 'Señalización', icono: '🚦' },
+                { id: 'seguridad', nombre: 'Seguridad', icono: '🛡️' },
+                { id: 'alcohol', nombre: 'Alcohol', icono: '🚫' },
+                { id: 'circulacion', nombre: 'Circulación', icono: '🚗' }
+            ];
+
+            const getGravedadColor = (gravedad) => {
+                switch(gravedad) {
+                    case 'leve': return 'bg-green-500/20 text-green-400 border border-green-500/30';
+                    case 'grave': return 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30';
+                    case 'muy-grave': return 'bg-red-500/20 text-red-400 border border-red-500/30';
+                    default: return 'bg-gray-500/20 text-gray-400';
+                }
+            };
+
+            const getGravedadNombre = (gravedad) => {
+                switch(gravedad) {
+                    case 'leve': return 'LEVE';
+                    case 'grave': return 'GRAVE';
+                    case 'muy-grave': return 'MUY GRAVE';
+                    default: return gravedad;
+                }
+            };
+
+            const formatearMonto = (monto) => {
+                return `Gs. ${monto.toLocaleString('es-PY')}`;
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950">
+                    {/* Header */}
+                    <header className="sticky top-0 z-50 backdrop-blur-strong bg-zinc-950/80 border-b border-zinc-800">
+                        <div className="container mx-auto px-4 py-4">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-3">
+                                    <div className="w-10 h-10 bg-gradient-to-br from-red-600 to-red-700 rounded-lg flex items-center justify-center font-black text-xl">
+                                        ⚠️
+                                    </div>
+                                    <div>
+                                        <h1 className="text-2xl font-black tracking-tight">TRÁNSITO PY</h1>
+                                        <p className="text-xs text-zinc-400 font-mono">LEY 5016/2013</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow"></div>
+                                    <span className="text-xs text-zinc-400 hidden sm:inline">En línea</span>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Navigation */}
+                    <nav className="sticky top-[73px] z-40 backdrop-blur-strong bg-zinc-900/80 border-b border-zinc-800">
+                        <div className="container mx-auto px-4">
+                            <div className="flex space-x-1 overflow-x-auto scrollbar-thin py-2">
+                                {[
+                                    { id: 'rapida', nombre: '⚡ Consulta Rápida', color: 'red' },
+                                    { id: 'leyes', nombre: '📚 Leyes Completas', color: 'blue' },
+                                    { id: 'herramientas', nombre: '🔧 Herramientas', color: 'purple' },
+                                    { id: 'ayuda', nombre: '💡 Ayuda', color: 'green' }
+                                ].map(item => (
+                                    <button
+                                        key={item.id}
+                                        onClick={() => setVista(item.id)}
+                                        className={`px-4 py-2 rounded-lg font-bold text-sm whitespace-nowrap transition-all ${
+                                            vista === item.id
+                                                ? 'bg-red-600 text-white'
+                                                : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                                        }`}
+                                    >
+                                        {item.nombre}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Main Content */}
+                    <main className="container mx-auto px-4 py-8">
+                        {vista === 'rapida' && (
+                            <div className="space-y-6 animate-slide-in">
+                                {/* Buscador */}
+                                <div className="relative">
+                                    <input
+                                        type="text"
+                                        placeholder="Buscar infracción... (ej: estacionar, cinturón, velocidad)"
+                                        value={busqueda}
+                                        onChange={(e) => setBusqueda(e.target.value)}
+                                        className="w-full px-6 py-4 bg-zinc-900 border-2 border-zinc-700 rounded-xl text-white placeholder-zinc-500 text-lg focus:border-red-600 transition-all"
+                                    />
+                                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-2xl">🔍</span>
+                                </div>
+
+                                {/* Categorías */}
+                                <div className="flex space-x-2 overflow-x-auto scrollbar-thin pb-2">
+                                    {categorias.map(cat => (
+                                        <button
+                                            key={cat.id}
+                                            onClick={() => setCategoriaSeleccionada(cat.id)}
+                                            className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition-all ${
+                                                categoriaSeleccionada === cat.id
+                                                    ? 'bg-red-600 text-white'
+                                                    : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
+                                            }`}
+                                        >
+                                            <span>{cat.icono}</span>
+                                            <span className="text-sm">{cat.nombre}</span>
+                                        </button>
+                                    ))}
+                                </div>
+
+                                {/* Resultados */}
+                                <div className="space-y-4">
+                                    {infraccionesFiltradas.length === 0 ? (
+                                        <div className="text-center py-12 text-zinc-500">
+                                            <div className="text-6xl mb-4">🔍</div>
+                                            <p className="text-xl font-bold">No se encontraron infracciones</p>
+                                            <p className="text-sm mt-2">Intenta con otros términos de búsqueda</p>
+                                        </div>
+                                    ) : (
+                                        infraccionesFiltradas.map((infraccion, index) => (
+                                            <div
+                                                key={infraccion.id}
+                                                className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 card-hover cursor-pointer"
+                                                style={{ animationDelay: `${index * 50}ms` }}
+                                                onClick={() => setInfraccionSeleccionada(infraccion)}
+                                            >
+                                                <div className="flex justify-between items-start mb-3">
+                                                    <h3 className="text-xl font-bold text-white">{infraccion.nombre}</h3>
+                                                    <span className={`badge ${getGravedadColor(infraccion.gravedad)}`}>
+                                                        {getGravedadNombre(infraccion.gravedad)}
+                                                    </span>
+                                                </div>
+                                                
+                                                <div className="flex items-center justify-between">
+                                                    <div>
+                                                        <div className="text-3xl font-black text-red-500 mb-1">
+                                                            {formatearMonto(infraccion.monto)}
+                                                        </div>
+                                                        <div className="text-xs text-zinc-500 font-mono">
+                                                            {infraccion.articulo} • {infraccion.ley}
+                                                        </div>
+                                                    </div>
+                                                    <button className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-all">
+                                                        Ver detalles →
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))
+                                    )}
+                                </div>
+
+                                {/* Botón de reporte */}
+                                <button
+                                    onClick={() => setMostrarReporte(true)}
+                                    className="w-full py-4 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-bold rounded-xl transition-all flex items-center justify-center space-x-2"
+                                >
+                                    <span>⚠️</span>
+                                    <span>Reportar monto incorrecto</span>
+                                </button>
+                            </div>
+                        )}
+
+                        {vista === 'leyes' && (
+                            <div className="space-y-6 animate-slide-in">
+                                <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+                                    <h2 className="text-2xl font-black mb-4">📚 Biblioteca Legal</h2>
+                                    
+                                    <div className="space-y-4">
+                                        <div className="bg-zinc-950 border border-zinc-700 rounded-lg p-5">
+                                            <h3 className="text-xl font-bold text-red-500 mb-2">Ley N° 5016/2013</h3>
+                                            <p className="text-zinc-400 mb-4">De Tránsito y Seguridad Vial de la República del Paraguay</p>
+                                            
+                                            <div className="space-y-3 text-sm">
+                                                <div className="border-l-4 border-red-600 pl-4">
+                                                    <p className="font-bold text-zinc-300">Objeto de la Ley</p>
+                                                    <p className="text-zinc-500 mt-1">Establece las normas reguladoras del tránsito y el transporte terrestre en todo el territorio nacional, con el fin de garantizar la seguridad vial y proteger la vida e integridad de las personas.</p>
+                                                </div>
+                                                
+                                                <div className="border-l-4 border-yellow-600 pl-4">
+                                                    <p className="font-bold text-zinc-300">Ámbito de Aplicación</p>
+                                                    <p className="text-zinc-500 mt-1">Se aplica a todos los usuarios de las vías públicas terrestres, sean estos conductores, pasajeros o peatones, así como a los propietarios de vehículos y a las empresas de transporte.</p>
+                                                </div>
+                                                
+                                                <div className="border-l-4 border-green-600 pl-4">
+                                                    <p className="font-bold text-zinc-300">Autoridad de Aplicación</p>
+                                                    <p className="text-zinc-500 mt-1">La autoridad nacional de aplicación es la Dirección Nacional de Transporte (DINATRAN) y las autoridades municipales en sus respectivas jurisdicciones.</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="mt-6 pt-4 border-t border-zinc-800">
+                                                <p className="text-xs text-zinc-600 font-mono">
+                                                    Última actualización: Noviembre 2024 • Fuente: Congreso Nacional del Paraguay
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        {/* Lista de todas las infracciones en formato legal */}
+                                        <div className="bg-zinc-950 border border-zinc-700 rounded-lg p-5">
+                                            <h3 className="text-lg font-bold text-zinc-300 mb-4">Catálogo Completo de Infracciones</h3>
+                                            
+                                            <div className="space-y-3 max-h-96 overflow-y-auto scrollbar-thin">
+                                                {INFRACCIONES_DB.map(infraccion => (
+                                                    <div key={infraccion.id} className="border-l-2 border-zinc-700 pl-4 py-2 hover:border-red-600 transition-colors">
+                                                        <div className="flex justify-between items-start mb-1">
+                                                            <p className="font-mono text-xs text-red-500">{infraccion.articulo}</p>
+                                                            <span className={`badge text-xs ${getGravedadColor(infraccion.gravedad)}`}>
+                                                                {getGravedadNombre(infraccion.gravedad)}
+                                                            </span>
+                                                        </div>
+                                                        <p className="font-bold text-sm text-zinc-300">{infraccion.nombre}</p>
+                                                        <p className="text-xs text-zinc-500 mt-1">{infraccion.descripcion}</p>
+                                                        <p className="text-sm font-bold text-red-500 mt-2">{formatearMonto(infraccion.monto)}</p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {vista === 'herramientas' && (
+                            <div className="space-y-6 animate-slide-in">
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    {/* Calculadora de multas */}
+                                    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+                                        <h2 className="text-xl font-black mb-4 flex items-center space-x-2">
+                                            <span>🧮</span>
+                                            <span>Calculadora de Multas</span>
+                                        </h2>
+                                        <p className="text-zinc-400 text-sm mb-4">
+                                            Calcula el monto total si acumulaste múltiples infracciones
+                                        </p>
+                                        <button className="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition-all">
+                                            Abrir calculadora
+                                        </button>
+                                    </div>
+
+                                    {/* Verificador de placa */}
+                                    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+                                        <h2 className="text-xl font-black mb-4 flex items-center space-x-2">
+                                            <span>🔢</span>
+                                            <span>Verificador de Placa</span>
+                                        </h2>
+                                        <p className="text-zinc-400 text-sm mb-4">
+                                            Consulta si tu vehículo tiene multas pendientes (próximamente)
+                                        </p>
+                                        <button className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all opacity-50 cursor-not-allowed">
+                                            Próximamente
+                                        </button>
+                                    </div>
+
+                                    {/* Mis consultas */}
+                                    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+                                        <h2 className="text-xl font-black mb-4 flex items-center space-x-2">
+                                            <span>📑</span>
+                                            <span>Historial de Consultas</span>
+                                        </h2>
+                                        <p className="text-zinc-400 text-sm mb-4">
+                                            Guarda tus búsquedas más frecuentes para acceso rápido
+                                        </p>
+                                        <button className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition-all opacity-50 cursor-not-allowed">
+                                            Próximamente
+                                        </button>
+                                    </div>
+
+                                    {/* Convertidor de montos */}
+                                    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+                                        <h2 className="text-xl font-black mb-4 flex items-center space-x-2">
+                                            <span>💱</span>
+                                            <span>Convertidor de Montos</span>
+                                        </h2>
+                                        <p className="text-zinc-400 text-sm mb-4">
+                                            Convierte guaraníes a dólares o reales al tipo de cambio actual
+                                        </p>
+                                        <button className="w-full py-3 bg-yellow-600 hover:bg-yellow-700 text-white font-bold rounded-lg transition-all opacity-50 cursor-not-allowed">
+                                            Próximamente
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {vista === 'ayuda' && (
+                            <div className="space-y-6 animate-slide-in">
+                                <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+                                    <h2 className="text-2xl font-black mb-6">💡 Centro de Ayuda</h2>
+                                    
+                                    <div className="space-y-4">
+                                        {/* Derechos del conductor */}
+                                        <div className="bg-gradient-to-r from-green-950 to-zinc-950 border border-green-800 rounded-lg p-5">
+                                            <h3 className="text-xl font-bold text-green-400 mb-3">🛡️ Derechos del Conductor</h3>
+                                            <ul className="space-y-2 text-sm text-zinc-300">
+                                                <li className="flex items-start space-x-2">
+                                                    <span className="text-green-500 font-bold">✓</span>
+                                                    <span>Derecho a solicitar la identificación del agente</span>
+                                                </li>
+                                                <li className="flex items-start space-x-2">
+                                                    <span className="text-green-500 font-bold">✓</span>
+                                                    <span>Derecho a conocer el motivo específico de la infracción</span>
+                                                </li>
+                                                <li className="flex items-start space-x-2">
+                                                    <span className="text-green-500 font-bold">✓</span>
+                                                    <span>Derecho a recibir una boleta o comprobante oficial</span>
+                                                </li>
+                                                <li className="flex items-start space-x-2">
+                                                    <span className="text-green-500 font-bold">✓</span>
+                                                    <span>Derecho a presentar descargo o recurso de reconsideración</span>
+                                                </li>
+                                                <li className="flex items-start space-x-2">
+                                                    <span className="text-green-500 font-bold">✓</span>
+                                                    <span>Derecho a ser tratado con respeto y dignidad</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        {/* Cómo reclamar */}
+                                        <div className="bg-gradient-to-r from-blue-950 to-zinc-950 border border-blue-800 rounded-lg p-5">
+                                            <h3 className="text-xl font-bold text-blue-400 mb-3">📝 ¿Cómo Reclamar una Multa?</h3>
+                                            <ol className="space-y-3 text-sm text-zinc-300">
+                                                <li className="flex items-start space-x-3">
+                                                    <span className="flex-shrink-0 w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+                                                    <div>
+                                                        <p className="font-bold">No firmes nada que no entiendas</p>
+                                                        <p className="text-zinc-500">Lee cuidadosamente antes de firmar cualquier documento</p>
+                                                    </div>
+                                                </li>
+                                                <li className="flex items-start space-x-3">
+                                                    <span className="flex-shrink-0 w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                                                    <div>
+                                                        <p className="font-bold">Solicita evidencia</p>
+                                                        <p className="text-zinc-500">Pide ver la medición del radar, fotos, o cualquier evidencia</p>
+                                                    </div>
+                                                </li>
+                                                <li className="flex items-start space-x-3">
+                                                    <span className="flex-shrink-0 w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                                                    <div>
+                                                        <p className="font-bold">Toma fotos y notas</p>
+                                                        <p className="text-zinc-500">Documenta la situación, hora, lugar y número del agente</p>
+                                                    </div>
+                                                </li>
+                                                <li className="flex items-start space-x-3">
+                                                    <span className="flex-shrink-0 w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-xs font-bold">4</span>
+                                                    <div>
+                                                        <p className="font-bold">Presenta tu descargo</p>
+                                                        <p className="text-zinc-500">Tienes 10 días hábiles para presentar descargo ante DINATRAN o municipalidad</p>
+                                                    </div>
+                                                </li>
+                                            </ol>
+                                        </div>
+
+                                        {/* Reportar irregularidad */}
+                                        <div className="bg-gradient-to-r from-red-950 to-zinc-950 border border-red-800 rounded-lg p-5">
+                                            <h3 className="text-xl font-bold text-red-400 mb-3">⚠️ Reportar Irregularidad</h3>
+                                            <p className="text-sm text-zinc-300 mb-4">
+                                                Si crees que un agente actuó incorrectamente o te cobró un monto incorrecto:
+                                            </p>
+                                            <button
+                                                onClick={() => setMostrarReporte(true)}
+                                                className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-all"
+                                            >
+                                                Reportar ahora
+                                            </button>
+                                        </div>
+
+                                        {/* Contactos útiles */}
+                                        <div className="bg-zinc-950 border border-zinc-700 rounded-lg p-5">
+                                            <h3 className="text-lg font-bold text-zinc-300 mb-3">📞 Contactos Útiles</h3>
+                                            <div className="space-y-2 text-sm">
+                                                <div className="flex justify-between items-center py-2 border-b border-zinc-800">
+                                                    <span className="text-zinc-400">DINATRAN</span>
+                                                    <span className="font-mono text-zinc-300">021 123 4567</span>
+                                                </div>
+                                                <div className="flex justify-between items-center py-2 border-b border-zinc-800">
+                                                    <span className="text-zinc-400">Policía de Tránsito</span>
+                                                    <span className="font-mono text-zinc-300">911</span>
+                                                </div>
+                                                <div className="flex justify-between items-center py-2">
+                                                    <span className="text-zinc-400">Defensoría del Pueblo</span>
+                                                    <span className="font-mono text-zinc-300">021 228 5000</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Modal de detalle de infracción */}
+                    {infraccionSeleccionada && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setInfraccionSeleccionada(null)}>
+                            <div className="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto scrollbar-thin" onClick={(e) => e.stopPropagation()}>
+                                <div className="sticky top-0 bg-zinc-900 border-b border-zinc-800 p-6 flex justify-between items-start">
+                                    <div className="flex-1">
+                                        <span className={`badge ${getGravedadColor(infraccionSeleccionada.gravedad)} mb-3`}>
+                                            {getGravedadNombre(infraccionSeleccionada.gravedad)}
+                                        </span>
+                                        <h2 className="text-2xl font-black">{infraccionSeleccionada.nombre}</h2>
+                                    </div>
+                                    <button onClick={() => setInfraccionSeleccionada(null)} className="text-zinc-400 hover:text-white text-2xl">×</button>
+                                </div>
+                                
+                                <div className="p-6 space-y-6">
+                                    {/* Monto */}
+                                    <div className="bg-red-950/30 border border-red-800/50 rounded-xl p-6 text-center">
+                                        <p className="text-sm text-red-400 mb-2">Monto de la multa</p>
+                                        <p className="text-5xl font-black text-red-500">{formatearMonto(infraccionSeleccionada.monto)}</p>
+                                    </div>
+
+                                    {/* Información legal */}
+                                    <div className="space-y-3">
+                                        <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-4">
+                                            <p className="text-xs text-zinc-500 mb-1">Artículo</p>
+                                            <p className="font-mono text-zinc-300">{infraccionSeleccionada.articulo}</p>
+                                        </div>
+                                        <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-4">
+                                            <p className="text-xs text-zinc-500 mb-1">Marco Legal</p>
+                                            <p className="font-mono text-zinc-300">{infraccionSeleccionada.ley}</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Descripción */}
+                                    <div>
+                                        <h3 className="text-sm font-bold text-zinc-400 mb-2">DESCRIPCIÓN</h3>
+                                        <p className="text-zinc-300 leading-relaxed">{infraccionSeleccionada.descripcion}</p>
+                                    </div>
+
+                                    {/* Acciones */}
+                                    <div className="flex flex-col sm:flex-row gap-3">
+                                        <button className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all">
+                                            Compartir
+                                        </button>
+                                        <button
+                                            onClick={() => {
+                                                setMostrarReporte(true);
+                                                setInfraccionSeleccionada(null);
+                                            }}
+                                            className="flex-1 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-lg transition-all"
+                                        >
+                                            Reportar error
+                                        </button>
+                                    </div>
+
+                                    {/* Nota */}
+                                    <div className="bg-yellow-950/20 border border-yellow-800/30 rounded-lg p-4">
+                                        <p className="text-xs text-yellow-400">
+                                            <strong>Nota:</strong> Los montos están actualizados a noviembre 2024. Pueden variar según resoluciones municipales específicas.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Modal de reporte */}
+                    {mostrarReporte && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setMostrarReporte(false)}>
+                            <div className="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
+                                <div className="bg-gradient-to-r from-orange-900 to-red-900 p-6 rounded-t-2xl">
+                                    <h2 className="text-2xl font-black flex items-center space-x-2">
+                                        <span>⚠️</span>
+                                        <span>Reportar Irregularidad</span>
+                                    </h2>
+                                </div>
+                                
+                                <div className="p-6 space-y-4">
+                                    <div>
+                                        <label className="block text-sm font-bold text-zinc-400 mb-2">Tipo de infracción</label>
+                                        <input type="text" placeholder="Ej: Estacionar en lugar prohibido" className="w-full px-4 py-3 bg-zinc-950 border border-zinc-700 rounded-lg text-white" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label className="block text-sm font-bold text-zinc-400 mb-2">Monto que te cobraron</label>
+                                        <input type="text" placeholder="Ej: 250.000" className="w-full px-4 py-3 bg-zinc-950 border border-zinc-700 rounded-lg text-white" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label className="block text-sm font-bold text-zinc-400 mb-2">Número del agente (opcional)</label>
+                                        <input type="text" placeholder="Ej: 1234" className="w-full px-4 py-3 bg-zinc-950 border border-zinc-700 rounded-lg text-white" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label className="block text-sm font-bold text-zinc-400 mb-2">Descripción de lo ocurrido</label>
+                                        <textarea rows="4" placeholder="Cuéntanos qué pasó..." className="w-full px-4 py-3 bg-zinc-950 border border-zinc-700 rounded-lg text-white resize-none"></textarea>
+                                    </div>
+
+                                    <div className="bg-yellow-950/20 border border-yellow-800/30 rounded-lg p-4">
+                                        <p className="text-xs text-yellow-400">
+                                            <strong>Importante:</strong> Este reporte es solo para estadísticas. No tiene validez legal. Para presentar un reclamo oficial, debes acudir a DINATRAN o la municipalidad correspondiente.
+                                        </p>
+                                    </div>
+                                    
+                                    <div className="flex gap-3">
+                                        <button onClick={() => setMostrarReporte(false)} className="flex-1 py-3 bg-zinc-800 hover:bg-zinc-700 text-white font-bold rounded-lg transition-all">
+                                            Cancelar
+                                        </button>
+                                        <button className="flex-1 py-3 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-bold rounded-lg transition-all">
+                                            Enviar reporte
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Footer */}
+                    <footer className="border-t border-zinc-800 bg-zinc-950 mt-12">
+                        <div className="container mx-auto px-4 py-8">
+                            <div className="text-center space-y-4">
+                                <p className="text-zinc-400 text-sm">
+                                    Base de datos actualizada: <strong>Noviembre 2024</strong>
+                                </p>
+                                <p className="text-zinc-600 text-xs">
+                                    Este sitio es informativo. Para consultas oficiales, contacta a DINATRAN o tu municipalidad.
+                                </p>
+                                <div className="flex items-center justify-center space-x-4 text-xs text-zinc-600">
+                                    <span>🇵🇾 Hecho en Paraguay</span>
+                                    <span>•</span>
+                                    <span>Código abierto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        // Render
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
