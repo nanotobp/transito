@@ -140,228 +140,50 @@
         const { useState, useEffect, useMemo } = React;
 
         // Base de datos de infracciones (Ley 5016/2013 - Paraguay)
-        const INFRACCIONES_DB = [
-            {
-                id: 1,
-                nombre: "Estacionar en lugar prohibido",
-                categoria: "estacionamiento",
-                monto: 150000,
-                gravedad: "leve",
-                articulo: "Art. 47, Inc. c)",
-                ley: "Ley 5016/2013",
-                descripcion: "Estacionar el vehículo en zonas donde esté expresamente prohibido mediante señalización vertical u horizontal.",
-                keywords: ["estacionar", "prohibido", "zona", "señal"]
-            },
-            {
-                id: 2,
-                nombre: "No usar cinturón de seguridad",
-                categoria: "seguridad",
-                monto: 200000,
-                gravedad: "grave",
-                articulo: "Art. 44, Inc. a)",
-                ley: "Ley 5016/2013",
-                descripcion: "Conducir o permitir que los ocupantes del vehículo circulen sin el cinturón de seguridad correctamente colocado.",
-                keywords: ["cinturón", "seguridad", "ocupantes"]
-            },
-            {
-                id: 3,
-                nombre: "Conducir sin licencia",
-                categoria: "documentos",
-                monto: 500000,
-                gravedad: "muy-grave",
-                articulo: "Art. 45, Inc. a)",
-                ley: "Ley 5016/2013",
-                descripcion: "Conducir un vehículo sin portar la licencia de conducir vigente y habilitada para la categoría del vehículo.",
-                keywords: ["licencia", "documento", "habilitación", "conducir"]
-            },
-            {
-                id: 4,
-                nombre: "Exceso de velocidad (hasta 20 km/h)",
-                categoria: "velocidad",
-                monto: 250000,
-                gravedad: "grave",
-                articulo: "Art. 46, Inc. a)",
-                ley: "Ley 5016/2013",
-                descripcion: "Superar en hasta 20 km/h el límite de velocidad establecido para la vía.",
-                keywords: ["velocidad", "exceso", "límite", "radar"]
-            },
-            {
-                id: 5,
-                nombre: "Exceso de velocidad (más de 20 km/h)",
-                categoria: "velocidad",
-                monto: 500000,
-                gravedad: "muy-grave",
-                articulo: "Art. 46, Inc. b)",
-                ley: "Ley 5016/2013",
-                descripcion: "Superar en más de 20 km/h el límite de velocidad establecido para la vía.",
-                keywords: ["velocidad", "exceso", "límite", "radar", "grave"]
-            },
-            {
-                id: 6,
-                nombre: "Cruzar semáforo en rojo",
-                categoria: "señalizacion",
-                monto: 400000,
-                gravedad: "muy-grave",
-                articulo: "Art. 43, Inc. a)",
-                ley: "Ley 5016/2013",
-                descripcion: "No detenerse ante la luz roja del semáforo o cruzar cuando está prohibido.",
-                keywords: ["semáforo", "rojo", "luz", "cruzar", "detenerse"]
-            },
-            {
-                id: 7,
-                nombre: "Conducir bajo efectos del alcohol",
-                categoria: "alcohol",
-                monto: 1000000,
-                gravedad: "muy-grave",
-                articulo: "Art. 48, Inc. a)",
-                ley: "Ley 5016/2013",
-                descripcion: "Conducir con nivel de alcohol en sangre superior a 0.0 g/l (tolerancia cero).",
-                keywords: ["alcohol", "ebriedad", "alcoholímetro", "aliento"]
-            },
-            {
-                id: 8,
-                nombre: "No portar documentos del vehículo",
-                categoria: "documentos",
-                monto: 180000,
-                gravedad: "leve",
-                articulo: "Art. 42, Inc. b)",
-                ley: "Ley 5016/2013",
-                descripcion: "No portar la cédula de identificación vehicular (título de propiedad) o certificado de revisión técnica vigente.",
-                keywords: ["documentos", "cédula", "título", "revisión", "técnica"]
-            },
-            {
-                id: 9,
-                nombre: "Uso de celular mientras conduce",
-                categoria: "seguridad",
-                monto: 300000,
-                gravedad: "grave",
-                articulo: "Art. 44, Inc. d)",
-                ley: "Ley 5016/2013",
-                descripcion: "Utilizar teléfono celular u otros dispositivos electrónicos sin manos libres mientras se conduce.",
-                keywords: ["celular", "teléfono", "manos", "dispositivo", "electrónico"]
-            },
-            {
-                id: 10,
-                nombre: "Estacionar en lugar para discapacitados",
-                categoria: "estacionamiento",
-                monto: 350000,
-                gravedad: "grave",
-                articulo: "Art. 47, Inc. e)",
-                ley: "Ley 5016/2013",
-                descripcion: "Estacionar en espacios reservados para personas con discapacidad sin tener la autorización correspondiente.",
-                keywords: ["discapacitado", "estacionar", "reservado", "azul"]
-            },
-            {
-                id: 11,
-                nombre: "Circular sin luces en horario nocturno",
-                categoria: "seguridad",
-                monto: 200000,
-                gravedad: "grave",
-                articulo: "Art. 44, Inc. c)",
-                ley: "Ley 5016/2013",
-                descripcion: "Circular sin las luces reglamentarias encendidas durante la noche o en condiciones de poca visibilidad.",
-                keywords: ["luces", "nocturno", "noche", "visibilidad"]
-            },
-            {
-                id: 12,
-                nombre: "No respetar paso de peatones",
-                categoria: "señalizacion",
-                monto: 300000,
-                gravedad: "grave",
-                articulo: "Art. 43, Inc. c)",
-                ley: "Ley 5016/2013",
-                descripcion: "No ceder el paso a peatones en la senda peatonal o cruce establecido.",
-                keywords: ["peatón", "peatonal", "senda", "cruce", "cebra"]
-            },
-            {
-                id: 13,
-                nombre: "Estacionar en doble fila",
-                categoria: "estacionamiento",
-                monto: 200000,
-                gravedad: "grave",
-                articulo: "Art. 47, Inc. d)",
-                ley: "Ley 5016/2013",
-                descripcion: "Estacionar el vehículo en doble fila, obstruyendo el tránsito.",
-                keywords: ["doble", "fila", "obstruir", "estacionar"]
-            },
-            {
-                id: 14,
-                nombre: "Vehículo sin seguro obligatorio",
-                categoria: "documentos",
-                monto: 400000,
-                gravedad: "muy-grave",
-                articulo: "Art. 42, Inc. c)",
-                ley: "Ley 5016/2013",
-                descripcion: "Circular sin el seguro obligatorio de responsabilidad civil vigente.",
-                keywords: ["seguro", "obligatorio", "responsabilidad", "civil"]
-            },
-            {
-                id: 15,
-                nombre: "Giro indebido o prohibido",
-                categoria: "señalizacion",
-                monto: 200000,
-                gravedad: "grave",
-                articulo: "Art. 43, Inc. b)",
-                ley: "Ley 5016/2013",
-                descripcion: "Realizar giros en lugares donde está prohibido o sin respetar las señales de tránsito.",
-                keywords: ["giro", "vuelta", "prohibido", "señal"]
-            },
-            {
-                id: 16,
-                nombre: "Sobrepasar por la derecha",
-                categoria: "circulacion",
-                monto: 250000,
-                gravedad: "grave",
-                articulo: "Art. 41, Inc. b)",
-                ley: "Ley 5016/2013",
-                descripcion: "Adelantar o sobrepasar vehículos por el lado derecho en vías de doble sentido.",
-                keywords: ["sobrepasar", "adelantar", "derecha", "izquierda"]
-            },
-            {
-                id: 17,
-                nombre: "Circular en contramano",
-                categoria: "circulacion",
-                monto: 500000,
-                gravedad: "muy-grave",
-                articulo: "Art. 41, Inc. a)",
-                ley: "Ley 5016/2013",
-                descripcion: "Circular en sentido contrario al establecido para la vía.",
-                keywords: ["contramano", "sentido", "contrario", "dirección"]
-            },
-            {
-                id: 18,
-                nombre: "Falta de matrícula o ilegible",
-                categoria: "documentos",
-                monto: 300000,
-                gravedad: "grave",
-                articulo: "Art. 42, Inc. d)",
-                ley: "Ley 5016/2013",
-                descripcion: "Circular sin matrícula o con matrícula ilegible, adulterada o no reglamentaria.",
-                keywords: ["matrícula", "chapa", "patente", "ilegible"]
-            },
-            {
-                id: 19,
-                nombre: "Transportar menores sin sistemas de retención",
-                categoria: "seguridad",
-                monto: 350000,
-                gravedad: "muy-grave",
-                articulo: "Art. 44, Inc. b)",
-                ley: "Ley 5016/2013",
-                descripcion: "Transportar menores de 12 años sin los sistemas de retención infantil adecuados o en el asiento delantero.",
-                keywords: ["menores", "niños", "retención", "silla", "infantil"]
-            },
-            {
-                id: 20,
-                nombre: "Conducir motocicleta sin casco",
-                categoria: "seguridad",
-                monto: 300000,
-                gravedad: "muy-grave",
-                articulo: "Art. 44, Inc. e)",
-                ley: "Ley 5016/2013",
-                descripcion: "Conducir o transportar pasajeros en motocicleta sin usar el casco reglamentario.",
-                keywords: ["casco", "motocicleta", "moto", "protección"]
-            }
-        ];
+        const JORNAL = 111502;
+
+const INFRACCIONES_DB = [
+  { id: 1, nombre: "Estacionar en lugar prohibido", categoria: "estacionamiento", monto: 3*JORNAL, gravedad: "grave", articulo: "Art. 47, Inc. c)", ley: "Ley 5016/2013", descripcion: "Estacionar el vehículo en zonas prohibidas.", keywords: ["estacionar","prohibido"] },
+
+  { id: 2, nombre: "No usar cinturón de seguridad", categoria: "seguridad", monto: 5*JORNAL, gravedad: "grave", articulo: "Art. 44, Inc. a)", ley: "Ley 5016/2013", descripcion: "Conducir sin cinturón.", keywords: ["cinturón","seguridad"] },
+
+  { id: 3, nombre: "Conducir sin licencia", categoria: "documentos", monto: 10*JORNAL, gravedad: "muy-grave", articulo: "Art. 45, Inc. a)", ley: "Ley 5016/2013", descripcion: "Conducir sin licencia habilitante.", keywords: ["licencia","documento"] },
+
+  { id: 4, nombre: "Exceso de velocidad (hasta 20 km/h)", categoria: "velocidad", monto: 5*JORNAL, gravedad: "grave", articulo: "Art. 46, Inc. a)", descripcion: "Superar el límite hasta 20 km/h.", keywords: ["velocidad","radar"] },
+
+  { id: 5, nombre: "Exceso de velocidad (más de 20 km/h)", categoria: "velocidad", monto: 10*JORNAL, gravedad: "muy-grave", articulo: "Art. 46, Inc. b)", descripcion: "Superar el límite por más de 20 km/h.", keywords: ["velocidad","exceso"] },
+
+  { id: 6, nombre: "Cruzar semáforo en rojo", categoria: "señalizacion", monto: 8*JORNAL, gravedad: "muy-grave", articulo: "Art. 43, Inc. a)", descripcion: "No detenerse con luz roja.", keywords: ["semáforo","rojo"] },
+
+  { id: 7, nombre: "Conducir bajo efectos del alcohol", categoria: "alcohol", monto: 20*JORNAL, gravedad: "muy-grave", articulo: "Art. 48, Inc. a)", descripcion: "Tolerancia cero.", keywords: ["alcohol","ebriedad"] },
+
+  { id: 8, nombre: "No portar documentos del vehículo", categoria: "documentos", monto: 3*JORNAL, gravedad: "leve", articulo: "Art. 42, Inc. b)", descripcion: "No portar documentos obligatorios.", keywords: ["documentos"] },
+
+  { id: 9, nombre: "Uso de celular mientras conduce", categoria: "seguridad", monto: 5*JORNAL, gravedad: "grave", articulo: "Art. 44, Inc. d)", descripcion: "Usar celular sin manos libres.", keywords: ["celular"] },
+
+  { id: 10, nombre: "Estacionar en lugar para discapacitados", categoria: "estacionamiento", monto: 5*JORNAL, gravedad: "grave", articulo: "Art. 47, Inc. e)", descripcion: "Lugar reservado para discapacitados.", keywords: ["discapacidad"] },
+
+  { id: 11, nombre: "Circular sin luces en horario nocturno", categoria: "seguridad", monto: 5*JORNAL, gravedad: "grave", articulo: "Art. 44, Inc. c)", descripcion: "Circular sin luces reglamentarias.", keywords: ["luces"] },
+
+  { id: 12, nombre: "No respetar paso de peatones", categoria: "señalizacion", monto: 5*JORNAL, gravedad: "grave", articulo: "Art. 43, Inc. c)", descripcion: "No ceder paso al peatón.", keywords: ["peatón"] },
+
+  { id: 13, nombre: "Estacionar en doble fila", categoria: "estacionamiento", monto: 3*JORNAL, gravedad: "grave", articulo: "Art. 47, Inc. d)", descripcion: "Obstruir tránsito estacionando en doble fila.", keywords: ["fila"] },
+
+  { id: 14, nombre: "Vehículo sin seguro obligatorio", categoria: "documentos", monto: 5*JORNAL, gravedad: "muy-grave", articulo: "Art. 42, Inc. c)", descripcion: "Circular sin SOAT/SEGURO.", keywords: ["seguro"] },
+
+  { id: 15, nombre: "Giro indebido o prohibido", categoria: "señalizacion", monto: 3*JORNAL, gravedad: "grave", articulo: "Art. 43, Inc. b)", descripcion: "Giro no permitido.", keywords: ["giro"] },
+
+  { id: 16, nombre: "Sobrepasar por la derecha", categoria: "circulacion", monto: 5*JORNAL, gravedad: "grave", articulo: "Art. 41, Inc. b)", descripcion: "Adelantar por derecha.", keywords: ["derecha"] },
+
+  { id: 17, nombre: "Circular en contramano", categoria: "circulacion", monto: 10*JORNAL, gravedad: "muy-grave", articulo: "Art. 41, Inc. a)", descripcion: "Conducir en sentido contrario.", keywords: ["contramano"] },
+
+  { id: 18, nombre: "Falta de matrícula o ilegible", categoria: "documentos", monto: 3*JORNAL, gravedad: "grave", articulo: "Art. 42, Inc. d)", descripcion: "Circular sin chapa o ilegible.", keywords: ["matrícula"] },
+
+  { id: 19, nombre: "Transportar menores sin retención infantil", categoria: "seguridad", monto: 5*JORNAL, gravedad: "muy-grave", articulo: "Art. 44, Inc. b)", descripcion: "Sin silla infantil.", keywords: ["menores"] },
+
+  { id: 20, nombre: "Conducir motocicleta sin casco", categoria: "seguridad", monto: 3*JORNAL, gravedad: "muy-grave", articulo: "Art. 44, Inc. e)", descripcion: "Moto sin casco.", keywords: ["casco"] },
+];
+
 
         // Componente principal
         function App() {
